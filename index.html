@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Serviços - SEPAE | IFPR Assis Chateaubriand</title>
+    <!-- FontAwesome para Ícones Profissionais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ifpr-green: #2E8B57;
+            --ifpr-green-hover: #1f613c;
+            --ifpr-red: #B22222;
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-light: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* CABEÇALHO */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--ifpr-green);
+        }
+        .header h1 {
+            color: var(--ifpr-green);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: var(--text-muted);
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+        .legis-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--ifpr-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* GRID DE CARDS */
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            border-bottom: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--ifpr-red);
+        }
+        .service-card i.main-icon {
+            font-size: 3.5rem;
+            color: var(--ifpr-green);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+        .service-card:hover i.main-icon {
+            color: var(--ifpr-red);
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: #222;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+        .btn-view {
+            background-color: transparent;
+            color: var(--ifpr-green);
+            border: 2px solid var(--ifpr-green);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            align-self: center;
+        }
+        .service-card:hover .btn-view {
+            background-color: var(--ifpr-green);
+            color: #fff;
+        }
+
+        /* MODAIS */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-box {
+            background: #fff;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            border-radius: 12px;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            background: var(--ifpr-green);
+            color: #fff;
+            padding: 25px 30px;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .modal-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .btn-close:hover { color: #ccc; }
+        
+        .modal-content {
+            padding: 30px;
+        }
+        .section-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .section-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .section-block h4 {
+            color: var(--ifpr-green);
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-block p, .section-block ul {
+            font-size: 1rem;
+            color: #444;
+        }
+        .section-block ul {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+        .section-block li { margin-bottom: 8px; }
+        .tag-prof {
+            display: inline-block;
+            background: #ffebee;
+            color: var(--ifpr-red);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 3px;
+        }
+
+        /* RODAPÉ E CONTATOS */
+        .footer-info {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .footer-box h3 {
+            color: var(--ifpr-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-box p { margin-bottom: 10px; color: var(--text-main); }
+        .footer-box a { color: var(--ifpr-green); text-decoration: none; font-weight: bold; }
+        .footer-box a:hover { text-decoration: underline; }
+
+        @media(max-width: 768px){
+            .header h1 { font-size: 1.8rem; }
+            .service-card { padding: 20px 15px; }
+            .modal-header h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <!-- Header -->
+    <header class="header">
+        <h1>Carta de Serviços | Dashboard SEPAE</h1>
+        <p>Bem-vindo(a) ao painel interativo da <strong>Seção Pedagógica e de Assuntos Estudantis</strong> do IFPR - Campus Assis Chateaubriand. Navegue pelos cards abaixo para conhecer nossos serviços detalhados.</p>
+        <div class="legis-badge">
+            <i class="fa-solid fa-scale-balanced"></i> Baseada na Lei nº 13.460/2017 (Defesa do Usuário de Serviços Públicos)
+        </div>
+    </header>
+
+    <!-- Cards de Serviços -->
+    <div class="grid-services">
+        
+        <!-- Serviço 1: Apoio Docente e Curricular -->
+        <div class="service-card" onclick="abrirModal('modal-docente')">
+            <i class="fa-solid fa-chalkboard-user main-icon"></i>
+            <h3>Apoio ao Ensino</h3>
+            <p>Acompanhamento de calendário, inovação pedagógica e elaboração de currículos e horários.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 2: Acompanhamento de Aprendizagem -->
+        <div class="service-card" onclick="abrirModal('modal-aprendizagem')">
+            <i class="fa-solid fa-book-open-reader main-icon"></i>
+            <h3>Acompanhamento da Aprendizagem</h3>
+            <p>Intervenções, estratégias de estudo e mediação para alunos com dificuldades acadêmicas.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 3: Rotina e Convivência Escolar -->
+        <div class="service-card" onclick="abrirModal('modal-rotina')">
+            <i class="fa-solid fa-school-flag main-icon"></i>
+            <h3>Rotina, Frequência e Convivência</h3>
+            <p>Monitoramento de disciplina, assiduidade escolar, segurança e combate ativo à evasão.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 4: Assistência Estudantil -->
+        <div class="service-card" onclick="abrirModal('modal-assistencia')">
+            <i class="fa-solid fa-hand-holding-dollar main-icon"></i>
+            <h3>Assistência Estudantil (PNAES)</h3>
+            <p>Gestão de programas de bolsas, auxílios financeiros e acompanhamento socioeconômico.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 5: Psicologia e Orientação Profissional -->
+        <div class="service-card" onclick="abrirModal('modal-psico')">
+            <i class="fa-solid fa-brain main-icon"></i>
+            <h3>Apoio Psicossocial e Orientação</h3>
+            <p>Atendimento psicológico preventivo, escuta ativa e orientação para o mundo do trabalho.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 6: Acessibilidade e NAPNE -->
+        <div class="service-card" onclick="abrirModal('modal-napne')">
+            <i class="fa-solid fa-universal-access main-icon"></i>
+            <h3>Educação Inclusiva (NAPNE)</h3>
+            <p>Promoção de acessibilidade, adequação de materiais e Tradução/Interpretação em Libras.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 7: Oportunidades e Integração -->
+        <div class="service-card" onclick="abrirModal('modal-oportunidades')">
+            <i class="fa-solid fa-earth-americas main-icon"></i>
+            <h3>Oportunidades e Integração</h3>
+            <p>Apoio a alunos estrangeiros, Olimpíadas Acadêmicas, editais PROEPPI e vestibulares.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+    </div>
+
+    <!-- Contatos -->
+    <div class="footer-info">
+        <div class="footer-box">
+            <h3><i class="fa-solid fa-headset"></i> Canais de Atendimento</h3>
+            <p><i class="fa-regular fa-clock"></i> <strong>Horário:</strong> 07h20 às 21h30 (Seg a Sex)</p>
+            <p><i class="fa-regular fa-envelope"></i> <strong>E-mail:</strong> <a href="mailto:sepae.assis@ifpr.edu.br">sepae.assis@ifpr.edu.br</a></p>
+            <p><i class="fa-solid fa-phone"></i> <strong>Telefone:</strong> (44) 3528-6885</p>
+            <p><i class="fa-brands fa-whatsapp"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/5544999902399" target="_blank">(44) 99990-2399</a></p>
+        </div>
+        <div class="footer-box">
+            <h3><i class="fa-solid fa-sitemap"></i> Informações Institucionais</h3>
+            <p><strong>Subordinação:</strong> Coordenadoria de Ensino / Diretoria de Ensino, Pesquisa e Extensão.</p>
+            <p><i class="fa-solid fa-map-location-dot"></i> <strong>Endereço:</strong> Av. Cívica, 475 – Centro Cívico, Assis Chateaubriand - PR | CEP: 85935-001</p>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- COMPONENTES DOS MODAIS                     -->
+<!-- ========================================== -->
+
+<!-- 1. Modal Docente -->
+<div id="modal-docente" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box"> 
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-chalkboard-user"></i> Apoio ao Ensino</h2>
+            <button class="btn-close" onclick="fecharModal('modal-docente')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Suporte direto à equipe docente e à gestão na estruturação didático-pedagógica dos cursos do campus, visando a melhoria contínua da qualidade do ensino.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Planejamento de ações didático-pedagógicas e viabilização do trabalho pedagógico coletivo.</li>
+                    <li>Auxílio na elaboração de calendários acadêmicos e horários de aulas.</li>
+                    <li>Acompanhamento, revisão e apoio em propostas de Projetos Pedagógicos de Curso (PPC) e currículos.</li>
+                    <li>Apoio, orientação e sugestão de inovações metodológicas aos docentes.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>Manual de Competências do IFPR; PCCTAE - Lei 11.091/2005 (Atribuições de Pedagogos e Técnicos em Assuntos Educacionais).</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Pedagoga(o)</span> <span class="tag-prof">Técnico em Assuntos Educacionais</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Modal Aprendizagem -->
+<div id="modal-aprendizagem" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-book-open-reader"></i> Acompanhamento da Aprendizagem</h2>
+            <button class="btn-close" onclick="fecharModal('modal-aprendizagem')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Mediação focada nos alunos que apresentam dificuldades acadêmicas e baixo rendimento, elaborando estratégias de estudo para garantir sua permanência e êxito.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Elaboração de estratégias personalizadas para resolução de problemas de repetência.</li>
+                    <li>Participação ativa em Conselhos de Classe.</li>
+                    <li>Atendimento individual e encaminhamentos interdisciplinares (Psicologia ou Serviço Social).</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>Manual de Competências IFPR; PCCTAE (Assistência Educacional).</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Pedagoga(o)</span> <span class="tag-prof">Técnico em Assuntos Educacionais</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Modal Rotina e Convivência -->
+<div id="modal-rotina" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-school-flag"></i> Rotina, Frequência e Convivência</h2>
+            <button class="btn-close" onclick="fecharModal('modal-rotina')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Gerenciamento da dinâmica diária dos estudantes no campus, englobando assiduidade, cumprimento de normas institucionais, segurança, bem-estar e convívio social.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Orientação aos alunos nos aspectos de disciplina, lazer, segurança, saúde, pontualidade e higiene.</li>
+                    <li>Monitoramento sistemático da frequência e engajamento em ações de combate à evasão escolar.</li>
+                    <li>Cumprir e fazer cumprir normas e procedimentos disciplinares e institucionais.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>PCCTAE - Lei 11.091/2005 (Atribuições do cargo de Assistente de Alunos); Regimento Disciplinar Discente.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Assistente de Alunos</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. Modal Assistência Estudantil -->
+<div id="modal-assistencia" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-hand-holding-dollar"></i> Assistência Estudantil</h2>
+            <button class="btn-close" onclick="fecharModal('modal-assistencia')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Operacionalização de programas federais e institucionais para mitigar desigualdades sociais e garantir acesso, permanência e conclusão de curso para estudantes em vulnerabilidade.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Acompanhamento socioeconômico de estudantes e famílias.</li>
+                    <li>Organização, conferência e validação de inscrições em editais como PBIS, PACE e Proeja.</li>
+                    <li>Encaminhamentos para a rede pública de proteção e direitos sociais.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>Decreto nº 7.234/2010 (PNAES); Manuais PROENS/IFPR; Atribuições do Assistente Social.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Assistente Social</span> <span class="tag-prof">Equipe Administrativa SEPAE</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. Modal Psicologia e Orientação -->
+<div id="modal-psico" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-brain"></i> Apoio Psicossocial e Orientação</h2>
+            <button class="btn-close" onclick="fecharModal('modal-psico')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Suporte psicológico e emocional preventivo e desenvolvimento de estratégias para escolha e planejamento de carreira dos estudantes.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Pesquisas e intervenções preventivas em grupos ou de forma individualizada (escuta ativa).</li>
+                    <li>Desenvolvimento de grupos de <strong>orientação profissional (vocacional)</strong> articulando a educação ao mundo do trabalho.</li>
+                    <li>Análise de clima educacional, relações interpessoais e desenvolvimento de projetos para melhoria motivacional.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>PCCTAE - Lei 11.091/2005 (Atribuições do Psicólogo no sistema educacional); Resoluções CFP.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Psicóloga(o)</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 6. Modal NAPNE -->
+<div id="modal-napne" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-universal-access"></i> Educação Inclusiva (NAPNE)</h2>
+            <button class="btn-close" onclick="fecharModal('modal-napne')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Serviço voltado ao suporte e inclusão de pessoas com necessidades educacionais específicas (deficiências, transtornos globais do desenvolvimento, altas habilidades/superdotação).</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Participação ativa e fomento às ações institucionais do NAPNE.</li>
+                    <li>Tradução e Interpretação (Libras/Português) em aulas, reuniões, eventos e conteúdos didáticos para estudantes surdos.</li>
+                    <li>Orientação à comunidade acadêmica para a eliminação de barreiras atitudinais e comunicacionais.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>Lei nº 13.146/2015 (Estatuto da Pessoa com Deficiência); Lei nº 10.436/2002 (Lei de Libras); Manuais IFPR.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Tradutor e Intérprete de Libras (TILS)</span> <span class="tag-prof">NAPNE</span> <span class="tag-prof">Equipe Multidisciplinar</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 7. Modal Oportunidades -->
+<div id="modal-oportunidades" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-earth-americas"></i> Oportunidades e Integração</h2>
+            <button class="btn-close" onclick="fecharModal('modal-oportunidades')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Serviços transversais de fomento ao desenvolvimento discente por meio de atividades extracurriculares, bolsas e acolhimento diversificado.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Incentivo e orientação para participação em Olimpíadas Acadêmicas e Vestibulares Seriados.</li>
+                    <li>Acompanhamento dos programas da PROEPPI (Pesquisa, Extensão e Inovação).</li>
+                    <li>Acolhimento, regularização e <strong>integração de alunos estrangeiros</strong>.</li>
+                    <li>Divulgação e transparência de editais abertos à comunidade.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>Manual de Competências IFPR; Lei nº 13.460/2017 (Transparência ativa).</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Equipe Multidisciplinar SEPAE</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS DE CONTROLE -->
+<script>
+    function abrirModal(id) {
+        document.getElementById(id).style.display = 'flex';
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function fecharModal(id) {
+        document.getElementById(id).style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function fecharAoClicarFora(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+            event.target.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const modais = document.querySelectorAll('.modal-overlay');
+            modais.forEach(m => m.style.display = 'none');
+            document.body.style.overflow = 'auto';
+        }
+    });
+</script>
+
+</body>
+</html>

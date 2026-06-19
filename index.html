@@ -322,6 +322,22 @@
             <button class="btn-view">Visualizar</button>
         </div>
 
+        <!-- Serviço 8: Inspeção e Segurança Escolar -->
+        <div class="service-card" onclick="abrirModal('modal-inspecao')">
+            <i class="fa-solid fa-shield-dog main-icon"></i>
+            <h3>Inspeção e Segurança Escolar</h3>
+            <p>Monitoramento comportamental, segurança patrimonial e orientação disciplinar preventiva.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
+        <!-- Serviço 9: Assistência e Orientação de Alunos -->
+        <div class="service-card" onclick="abrirModal('modal-assistencia-alunos')">
+            <i class="fa-solid fa-handshake main-icon"></i>
+            <h3>Assistência e Orientação de Alunos</h3>
+            <p>Acolhimento, orientação e auxílio em aspectos disciplinares, lazer, segurança e higiene.</p>
+            <button class="btn-view">Visualizar</button>
+        </div>
+
     </div>
 
     <!-- Contatos -->
@@ -566,6 +582,92 @@
             <div class="section-block">
                 <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
                 <span class="tag-prof">Equipe Multidisciplinar SEPAE</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 8. Modal Inspeção e Segurança Escolar -->
+<div id="modal-inspecao" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-shield-dog"></i> Inspeção e Segurança Escolar</h2>
+            <button class="btn-close" onclick="fecharModal('modal-inspecao')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Serviço de monitoramento comportamental, vigilância do patrimônio escolar, orientação disciplinar e promoção de um ambiente seguro e respeitoso para toda a comunidade.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Inspecionar e monitorar o comportamento de estudantes no ambiente escolar, durante atividades livres e no transporte.</li>
+                    <li>Cuidar da segurança das instalações escolares relacionadas ao bem-estar de estudantes.</li>
+                    <li>Vistoriar irregularidades em salas de aula, banheiros, vestiários, biblioteca e espaços recreativos.</li>
+                    <li>Supervisar a segurança dos alunos durante o horário escolar e em atividades extracurriculares.</li>
+                    <li>Controlar o fluxo de pessoas estranhas nas dependências da escola.</li>
+                    <li>Identificar responsáveis por atos de vandalismo e depredação do patrimônio escolar.</li>
+                    <li>Coibir o uso de fumo, álcool e outras substâncias entorpecentes dentro da escola.</li>
+                    <li>Prestar apoio ao corpo docente e à diretoria na manutenção da disciplina e segurança.</li>
+                    <li>Participar da definição de atividades disciplinares e procedimentos institucionais.</li>
+                    <li>Conciliar conflitos e corrigir ações de intimidação entre estudantes.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>CBO nº 3341 - Inspetor de Aluno; Convenção Coletiva SIEMACO PR000074/2025; Manual de Competências do IFPR; Regimento Disciplinar Discente.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-briefcase"></i> Especificações do Cargo</h4>
+                <p><strong>Carga Horária:</strong> 40 horas/semana (escala de horário estabelecida na Unidade) | <strong>Formação Mínima:</strong> Ensino Médio Completo</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Inspetor de Aluno</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 9. Modal Assistência e Orientação de Alunos -->
+<div id="modal-assistencia-alunos" class="modal-overlay" onclick="fecharAoClicarFora(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-handshake"></i> Assistência e Orientação de Alunos</h2>
+            <button class="btn-close" onclick="fecharModal('modal-assistencia-alunos')">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="section-block">
+                <h4><i class="fa-solid fa-circle-info"></i> O que é o serviço?</h4>
+                <p>Acolhimento, assistência e orientação integral dos estudantes nos aspectos de disciplina, lazer, segurança, saúde, pontualidade e higiene dentro das dependências escolares, auxiliando também nas atividades de ensino, pesquisa e extensão.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-list-check"></i> Ações Realizadas</h4>
+                <ul>
+                    <li>Orientar estudantes e responsáveis em questões acadêmicas e comportamentais.</li>
+                    <li>Prestar apoio durante atividades acadêmicas, lazer e segurança.</li>
+                    <li>Acompanhar o processo de adaptação dos estudantes que acabaram de chegar à instituição.</li>
+                    <li>Auxiliar estudantes com deficiência no acesso aos espaços e atividades escolares.</li>
+                    <li>Organizar filas e agrupamentos de estudantes.</li>
+                    <li>Abrir e fechar salas de aulas conforme cronograma.</li>
+                    <li>Inspecionar a limpeza e higiene nas dependências da escola.</li>
+                    <li>Fixar avisos e comunicados em murais.</li>
+                    <li>Fotocopiar materiais didáticos.</li>
+                    <li>Solicitar pequenos reparos e manutenções necessárias.</li>
+                    <li>Analisar grupos em diversos contextos, identificando dinâmicas interpessoais.</li>
+                    <li>Identificar relações de poder e confiança entre estudantes e suas repercussões.</li>
+                    <li>Comunicar ao corpo docente sobre mudanças comportamentais e situações anormais.</li>
+                    <li>Auxiliar na organização de eventos e atividades escolares.</li>
+                </ul>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-scale-balanced"></i> Base Normativa</h4>
+                <p>Lei nº 11.740, de 16 de julho de 2008; PCCTAE - Lei 11.091/2005 (Quadro Técnico Administrativo em Educação); Ofício Circular nº 015/2005/CGGP/SAA/SE/MEC; Manual de Competências do IFPR.</p>
+            </div>
+            <div class="section-block">
+                <h4><i class="fa-solid fa-user-tie"></i> Quem Realiza?</h4>
+                <span class="tag-prof">Assistente de Alunos</span>
             </div>
         </div>
     </div>
